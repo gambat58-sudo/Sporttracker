@@ -1,0 +1,17 @@
+name: Publish Sporttracker 4.11
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/Sporttracker-4.11.apk'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v4.11 releases/Sporttracker-4.11.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Sporttracker 4.11 – Puls im Trainingsbild" --notes "Schmale Ränder für Geschwindigkeit und GPS. Pulsdurchschnitt, Maximalpuls und verfügbarer Pulsverlauf im Trainingsbild aus Garmin Health Connect."
