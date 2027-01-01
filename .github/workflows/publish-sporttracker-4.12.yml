@@ -1,0 +1,17 @@
+name: Publish Sporttracker 4.12
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/Sporttracker-4.12.apk'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v4.12 releases/Sporttracker-4.12.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Sporttracker 4.12 – Farben nach Kategorien" --notes "Neonfarben nach Messwerten und Status geordnet. Gelb für Hinweise und Kalorien, Rot für Stopp und Fehler. Farblegende im Menü."
