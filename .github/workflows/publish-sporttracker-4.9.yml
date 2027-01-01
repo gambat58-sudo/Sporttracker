@@ -1,0 +1,17 @@
+name: Publish Sporttracker 4.9
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/Sporttracker-4.9.apk'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v4.9 releases/Sporttracker-4.9.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Sporttracker 4.9 – Verbesserte Anzeige" --notes "Größere Datenfelder mit vollständig sichtbaren Einheiten. Heute und Gesamt in Neonfarben. Garmin-Import aus Version 4.8 enthalten."
