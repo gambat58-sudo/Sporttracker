@@ -1,0 +1,17 @@
+name: Publish Sporttracker 4.13
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/Sporttracker-4.13.apk'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v4.13 releases/Sporttracker-4.13.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Sporttracker 4.13 – Trainingsvergleich" --notes "Trainingsvergleich mit früheren Einheiten derselben Sportart. Wochen- und Monatsübersicht mit Diagrammen für Strecke und Zeit, Sportfilter und Zeitraumwahl."
